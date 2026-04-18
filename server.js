@@ -10,6 +10,10 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+app.get("/health", async(req,res) => {
+  res.status(200).json({ message: "health endpoint reached.."});
+});
+
 app.post("/api/rsvp", async (req, res) => {
   const { name, attending, guests, message } = req.body;
 
